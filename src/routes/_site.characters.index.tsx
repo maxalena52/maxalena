@@ -46,8 +46,10 @@ function UniversesPage() {
           const titles = world.books.map((slug) => bySlug.get(slug)).filter(Boolean);
           const cover = titles[0] ? coverSrc(titles[0]) : null;
           return (
-            <article key={world.slug} className="glass-panel grid grid-cols-[120px_1fr] gap-3 p-3 sm:grid-cols-[160px_1fr]">
-              {cover && <img src={cover} alt="" className="h-full max-h-40 w-full rounded-xl object-cover" />}
+            <article key={world.slug} className="glass-panel grid grid-cols-[108px_1fr] items-start gap-3 p-3 sm:grid-cols-[148px_1fr]">
+              {cover && (
+                <img src={cover} alt="" className="aspect-[2/3] w-full rounded-xl bg-[#140818] object-contain" />
+              )}
               <div>
                 <h2 className="font-display text-3xl text-[#ffe7a8]">{world.name}</h2>
                 <p className="mt-1 text-sm leading-6 text-pink-50/90">{world.tagline}</p>

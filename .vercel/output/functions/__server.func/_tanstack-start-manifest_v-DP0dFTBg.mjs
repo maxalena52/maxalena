@@ -1,10 +1,10 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-B3WAxGC4.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DP0dFTBg.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
 		children: ["/_site", "/admin"],
 		preloads: [
-			"/assets/index-BIl9wXqw.js",
+			"/assets/index-B6xT5E2y.js",
 			"/assets/jsx-runtime-BkSabwWG.js",
 			"/assets/react-DHmoMYoq.js",
 			"/assets/createServerFn-CUKV2yyw.js",
@@ -20,7 +20,7 @@ var tsrStartManifest = () => ({ routes: {
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-BIl9wXqw.js"
+			src: "/assets/index-B6xT5E2y.js"
 		} }]
 	},
 	"/_site": {
@@ -37,7 +37,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/_site/terms",
 			"/_site/"
 		],
-		preloads: ["/assets/_site-iazKAjWo.js"]
+		preloads: ["/assets/_site-0eOQ4GFx.js"]
 	},
 	"/admin": {
 		filePath: "/workspace/src/routes/admin.tsx",
@@ -46,7 +46,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/admin/login",
 			"/admin/"
 		],
-		preloads: ["/assets/admin-F7d7on5L.js"]
+		preloads: ["/assets/admin-ZQndGQs1.js"]
 	},
 	"/_site/about": {
 		filePath: "/workspace/src/routes/_site.about.tsx",
@@ -56,19 +56,19 @@ var tsrStartManifest = () => ({ routes: {
 	"/_site/books": {
 		filePath: "/workspace/src/routes/_site.books.tsx",
 		children: ["/_site/books/$slug", "/_site/books/"],
-		preloads: ["/assets/_site.books-F7d7on5L.js"]
+		preloads: ["/assets/_site.books-ZQndGQs1.js"]
 	},
 	"/_site/characters": {
 		filePath: "/workspace/src/routes/_site.characters.tsx",
 		children: ["/_site/characters/$slug", "/_site/characters/"],
-		preloads: ["/assets/_site.characters-F7d7on5L.js"]
+		preloads: ["/assets/_site.characters-ZQndGQs1.js"]
 	},
 	"/_site/contact": {
 		filePath: "/workspace/src/routes/_site.contact.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_site.contact-ClTvUlqZ.js",
-			"/assets/use-library-BsfqOria.js",
+			"/assets/_site.contact-BBXGd7Av.js",
+			"/assets/use-library-DUsdMRX8.js",
 			"/assets/contact-C9f9D4jl.js"
 		]
 	},
@@ -110,13 +110,13 @@ var tsrStartManifest = () => ({ routes: {
 	"/_site/": {
 		filePath: "/workspace/src/routes/_site.index.tsx",
 		children: void 0,
-		preloads: ["/assets/_site.index-DbCyZk66.js", "/assets/use-library-BsfqOria.js"]
+		preloads: ["/assets/_site.index-CFLlA-ll.js", "/assets/use-library-DUsdMRX8.js"]
 	},
 	"/admin/": {
 		filePath: "/workspace/src/routes/admin.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/admin.index-Bd08d0Do.js",
+			"/assets/admin.index-COu5zBxB.js",
 			"/assets/supabase-Da97e_ws.js",
 			"/assets/urls-DZNoNvap.js",
 			"/assets/contact-C9f9D4jl.js",
@@ -126,14 +126,14 @@ var tsrStartManifest = () => ({ routes: {
 	"/_site/books/$slug": {
 		filePath: "/workspace/src/routes/_site.books.$slug.tsx",
 		children: ["/_site/books/$slug/preview", "/_site/books/$slug/"],
-		preloads: ["/assets/_site.books._slug-F7d7on5L.js"]
+		preloads: ["/assets/_site.books._slug-ZQndGQs1.js"]
 	},
 	"/_site/characters/$slug": {
 		filePath: "/workspace/src/routes/_site.characters.$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_site.characters._slug-drlkdUNW.js",
-			"/assets/use-library-BsfqOria.js",
+			"/assets/_site.characters._slug-D9kZNfw6.js",
+			"/assets/use-library-DUsdMRX8.js",
 			"/assets/covers-DY9ZwPfi.js"
 		]
 	},
@@ -141,8 +141,8 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/workspace/src/routes/_site.books.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_site.books.index-DfLbfHNB.js",
-			"/assets/use-library-BsfqOria.js",
+			"/assets/_site.books.index-DgY4WLUv.js",
+			"/assets/use-library-DUsdMRX8.js",
 			"/assets/covers-DY9ZwPfi.js"
 		]
 	},
@@ -150,22 +150,22 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/workspace/src/routes/_site.characters.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_site.characters.index-9wjRLUb6.js",
-			"/assets/use-library-BsfqOria.js",
+			"/assets/_site.characters.index-Bzn9AoEW.js",
+			"/assets/use-library-DUsdMRX8.js",
 			"/assets/covers-DY9ZwPfi.js"
 		]
 	},
 	"/_site/books/$slug/preview": {
 		filePath: "/workspace/src/routes/_site.books.$slug.preview.tsx",
 		children: void 0,
-		preloads: ["/assets/_site.books._slug.preview-BaaKc2NB.js", "/assets/urls-DZNoNvap.js"]
+		preloads: ["/assets/_site.books._slug.preview-bgzX-90w.js", "/assets/urls-DZNoNvap.js"]
 	},
 	"/_site/books/$slug/": {
 		filePath: "/workspace/src/routes/_site.books.$slug.index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_site.books._slug.index-DTpMHjvL.js",
-			"/assets/use-library-BsfqOria.js",
+			"/assets/_site.books._slug.index-DEaqxoTs.js",
+			"/assets/use-library-DUsdMRX8.js",
 			"/assets/covers-DY9ZwPfi.js"
 		]
 	}

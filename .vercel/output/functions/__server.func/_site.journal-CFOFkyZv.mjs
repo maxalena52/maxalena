@@ -1,6 +1,6 @@
 import { o as __toESM } from "./_runtime.mjs";
 import { i as require_react, r as require_jsx_runtime } from "./_libs/react+tanstack__react-query.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_site.journal-BZTYY6cz.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_site.journal-CFOFkyZv.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var TABS = [
@@ -62,7 +62,6 @@ var POSTS = [
 ];
 function JournalPage() {
 	const [tab, setTab] = (0, import_react.useState)("All");
-	const [open, setOpen] = (0, import_react.useState)("heat");
 	const posts = POSTS.filter((p) => tab === "All" || p.tab === tab);
 	const featured = POSTS[0];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -113,15 +112,9 @@ function JournalPage() {
 							className: "mt-2 italic text-pink-50/90",
 							children: featured.summary
 						}),
-						open === featured.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-3 leading-7 text-pink-50/90",
-							children: featured.body
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: "ghost-pill mt-4",
-							onClick: () => setOpen(featured.id),
-							children: "Read article"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "ghost-pill mt-4 cursor-default",
+							children: "Coming soon"
 						})
 					] })]
 				}),
@@ -140,13 +133,11 @@ function JournalPage() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mt-2 flex-1 text-sm leading-6 text-pink-50/85",
-								children: open === post.id ? post.body : post.summary
+								children: post.summary
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								className: "ghost-pill mt-4",
-								onClick: () => setOpen(post.id),
-								children: open === post.id ? "Reading" : "Read article"
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "ghost-pill mt-4 cursor-default",
+								children: "Coming soon"
 							})
 						]
 					}, post.id))

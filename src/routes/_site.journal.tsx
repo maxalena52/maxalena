@@ -66,7 +66,6 @@ const POSTS = [
 
 function JournalPage() {
   const [tab, setTab] = useState<(typeof TABS)[number] | "All">("All");
-  const [open, setOpen] = useState("heat");
   const posts = POSTS.filter((p) => tab === "All" || p.tab === tab);
   const featured = POSTS[0];
 
@@ -95,10 +94,7 @@ function JournalPage() {
               <p className="text-xs tracking-[0.25em] text-[#ffe7a8] uppercase">Featured article</p>
               <h2 className="mt-1 font-display text-4xl text-[#ffe7a8]">{featured.title}</h2>
               <p className="mt-2 italic text-pink-50/90">{featured.summary}</p>
-              {open === featured.id && <p className="mt-3 leading-7 text-pink-50/90">{featured.body}</p>}
-              <button type="button" className="ghost-pill mt-4" onClick={() => setOpen(featured.id)}>
-                Read article
-              </button>
+              <span className="ghost-pill mt-4 cursor-default">Coming soon</span>
             </div>
           </article>
         )}
@@ -110,10 +106,8 @@ function JournalPage() {
               <article key={post.id} className="flex flex-col rounded-2xl border border-pink-300/30 bg-black/25 p-4">
                 <p className="text-[0.65rem] tracking-[0.2em] text-[#ffe7a8] uppercase">{post.kicker}</p>
                 <h3 className="mt-1 font-display text-2xl text-white">{post.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-pink-50/85">{open === post.id ? post.body : post.summary}</p>
-                <button type="button" className="ghost-pill mt-4" onClick={() => setOpen(post.id)}>
-                  {open === post.id ? "Reading" : "Read article"}
-                </button>
+                <p className="mt-2 flex-1 text-sm leading-6 text-pink-50/85">{post.summary}</p>
+                <span className="ghost-pill mt-4 cursor-default">Coming soon</span>
               </article>
             ))}
         </div>

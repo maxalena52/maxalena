@@ -2,7 +2,7 @@ import { o as __toESM } from "./_runtime.mjs";
 import { i as require_react, r as require_jsx_runtime } from "./_libs/react+tanstack__react-query.mjs";
 import { b as Link } from "./_libs/@tanstack/react-router+[...].mjs";
 import { n as useLibrary } from "./_ssr/use-library-BAzJA7Ee.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_site.index-CrbpVCqp.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_site.index-C1pvFf23.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var GENRES = [
@@ -52,13 +52,17 @@ var FEATURED = [
 ];
 function HomePage() {
 	const { books } = useLibrary();
-	const [start, setStart] = (0, import_react.useState)(0);
-	const shown = (0, import_react.useMemo)(() => {
-		const out = [];
-		for (let i = 0; i < FEATURED.length; i++) out.push(FEATURED[(start + i) % FEATURED.length]);
-		return out;
-	}, [start]);
+	const reel = (0, import_react.useRef)(null);
 	const known = new Set(books.map((b) => b.slug));
+	function nudge(dir) {
+		const el = reel.current;
+		if (!el) return;
+		const step = (el.querySelector("[data-card]")?.offsetWidth || 220) + 14;
+		el.scrollBy({
+			left: dir * step,
+			behavior: "smooth"
+		});
+	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "mx-auto max-w-[1180px] px-3 pb-6 pt-3 md:px-4",
 		children: [
@@ -103,34 +107,33 @@ function HomePage() {
 						children: "View All Stories →"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-stretch gap-2",
+					className: "featured-reel-wrap",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							"aria-label": "Previous stories",
-							className: "hidden w-8 shrink-0 rounded-full border border-pink-300/50 text-white sm:block",
-							onClick: () => setStart((s) => (s - 1 + FEATURED.length) % FEATURED.length),
+							className: "featured-arrow",
+							onClick: () => nudge(-1),
 							children: "‹"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7",
-							children: shown.map((book) => {
+							ref: reel,
+							className: "featured-reel",
+							children: FEATURED.map((book) => {
 								const live = known.has(book.slug);
 								const card = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 									src: book.cover,
-									alt: "",
-									className: "aspect-[3/4] w-full object-cover"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-1.5 pb-2 pt-8 text-center font-display text-sm font-semibold leading-tight text-white",
-									children: book.title
-								})] });
+									alt: ""
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: book.title })] });
 								return live ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 									to: "/books/$slug",
 									params: { slug: book.slug },
-									className: "group relative overflow-hidden rounded-2xl border border-pink-300/40 no-underline",
+									"data-card": true,
+									className: "featured-card no-underline",
 									children: card
 								}, book.slug) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "relative overflow-hidden rounded-2xl border border-pink-300/40",
+									"data-card": true,
+									className: "featured-card",
 									children: card
 								}, book.slug);
 							})
@@ -138,8 +141,8 @@ function HomePage() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							"aria-label": "Next stories",
-							className: "hidden w-8 shrink-0 rounded-full border border-pink-300/50 text-white sm:block",
-							onClick: () => setStart((s) => (s + 1) % FEATURED.length),
+							className: "featured-arrow",
+							onClick: () => nudge(1),
 							children: "›"
 						})
 					]

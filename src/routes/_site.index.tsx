@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useRef } from "react";
 import { useLibrary } from "@/lib/use-library";
 
 export const Route = createFileRoute("/_site/")({
@@ -29,13 +29,16 @@ const FEATURED = [
 
 function HomePage() {
   const { books } = useLibrary();
-  const [start, setStart] = useState(0);
-  const shown = useMemo(() => {
-    const out = [];
-    for (let i = 0; i < FEATURED.length; i++) out.push(FEATURED[(start + i) % FEATURED.length]);
-    return out;
-  }, [start]);
+  const reel = useRef<HTMLDivElement>(null);
   const known = new Set(books.map((b) => b.slug));
+
+  function nudge(dir: number) {
+    const el = reel.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    const step = (card?.offsetWidth || 220) + 14;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  }
 
   return (
     <div className="mx-auto max-w-[1180px] px-3 pb-6 pt-3 md:px-4">
@@ -71,48 +74,31 @@ function HomePage() {
             View All Stories →
           </Link>
         </div>
-        <div className="flex items-stretch gap-2">
-          <button
-            type="button"
-            aria-label="Previous stories"
-            className="hidden w-8 shrink-0 rounded-full border border-pink-300/50 text-white sm:block"
-            onClick={() => setStart((s) => (s - 1 + FEATURED.length) % FEATURED.length)}
-          >
+        <div className="featured-reel-wrap">
+          <button type="button" aria-label="Previous stories" className="featured-arrow" onClick={() => nudge(-1)}>
             ‹
           </button>
-          <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
-            {shown.map((book) => {
+          <div ref={reel} className="featured-reel">
+            {FEATURED.map((book) => {
               const live = known.has(book.slug);
               const card = (
                 <>
-                  <img src={book.cover} alt="" className="aspect-[3/4] w-full object-cover" />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-1.5 pb-2 pt-8 text-center font-display text-sm font-semibold leading-tight text-white">
-                    {book.title}
-                  </span>
+                  <img src={book.cover} alt="" />
+                  <span>{book.title}</span>
                 </>
               );
               return live ? (
-                <Link
-                  key={book.slug}
-                  to="/books/$slug"
-                  params={{ slug: book.slug }}
-                  className="group relative overflow-hidden rounded-2xl border border-pink-300/40 no-underline"
-                >
+                <Link key={book.slug} to="/books/$slug" params={{ slug: book.slug }} data-card className="featured-card no-underline">
                   {card}
                 </Link>
               ) : (
-                <div key={book.slug} className="relative overflow-hidden rounded-2xl border border-pink-300/40">
+                <div key={book.slug} data-card className="featured-card">
                   {card}
                 </div>
               );
             })}
           </div>
-          <button
-            type="button"
-            aria-label="Next stories"
-            className="hidden w-8 shrink-0 rounded-full border border-pink-300/50 text-white sm:block"
-            onClick={() => setStart((s) => (s + 1) % FEATURED.length)}
-          >
+          <button type="button" aria-label="Next stories" className="featured-arrow" onClick={() => nudge(1)}>
             ›
           </button>
         </div>

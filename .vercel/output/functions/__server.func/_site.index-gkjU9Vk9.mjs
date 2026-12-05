@@ -2,7 +2,7 @@ import { o as __toESM } from "./_runtime.mjs";
 import { i as require_react, r as require_jsx_runtime } from "./_libs/react+tanstack__react-query.mjs";
 import { b as Link } from "./_libs/@tanstack/react-router+[...].mjs";
 import { n as useLibrary } from "./_ssr/use-library-BAzJA7Ee.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_site.index-C1pvFf23.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_site.index-gkjU9Vk9.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var GENRES = [
@@ -57,9 +57,9 @@ function HomePage() {
 	function nudge(dir) {
 		const el = reel.current;
 		if (!el) return;
-		const step = (el.querySelector("[data-card]")?.offsetWidth || 220) + 14;
-		el.scrollBy({
-			left: dir * step,
+		const step = (el.querySelector(".featured-card")?.getBoundingClientRect().width || 220) + 14;
+		el.scrollTo({
+			left: el.scrollLeft + dir * step,
 			behavior: "smooth"
 		});
 	}
@@ -95,7 +95,7 @@ function HomePage() {
 				}, g))
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "neon-panel mt-4 p-3 md:p-4",
+				className: "neon-panel mt-4 overflow-hidden p-3 md:p-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mb-3 flex items-center justify-between px-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {

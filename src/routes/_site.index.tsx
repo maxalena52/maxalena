@@ -35,9 +35,9 @@ function HomePage() {
   function nudge(dir: number) {
     const el = reel.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-card]");
-    const step = (card?.offsetWidth || 220) + 14;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    const card = el.querySelector<HTMLElement>(".featured-card");
+    const step = (card?.getBoundingClientRect().width || 220) + 14;
+    el.scrollTo({ left: el.scrollLeft + dir * step, behavior: "smooth" });
   }
 
   return (
@@ -67,7 +67,7 @@ function HomePage() {
         ))}
       </div>
 
-      <section className="neon-panel mt-4 p-3 md:p-4">
+      <section className="neon-panel mt-4 overflow-hidden p-3 md:p-4">
         <div className="mb-3 flex items-center justify-between px-1">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-[#ffe27a]">Featured Stories</h2>
           <Link to="/books" className="text-sm text-pink-100 no-underline hover:text-[#ffe27a]">

@@ -860,16 +860,23 @@ textarea.ink-input {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  min-width: 0;
 }
 
 .featured-reel {
   display: flex;
+  min-width: 0;
   flex: 1;
   gap: 0.9rem;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
   padding: 0.15rem 0.1rem 0.4rem;
+}
+
+.featured-reel::-webkit-scrollbar {
+  display: none;
 }
 
 .featured-card {
@@ -903,13 +910,16 @@ textarea.ink-input {
 }
 
 .featured-arrow {
+  position: relative;
+  z-index: 2;
   width: 36px;
   height: 64px;
   flex: 0 0 auto;
+  cursor: pointer;
   border-radius: 999px;
   border: 1px solid rgb(255 180 220 / 0.55);
   color: white;
-  background: rgb(20 6 36 / 0.45);
+  background: rgb(20 6 36 / 0.72);
 }
 
 @media (min-width: 900px) {
